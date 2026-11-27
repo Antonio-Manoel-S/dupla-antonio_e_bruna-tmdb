@@ -1,0 +1,29 @@
+resources:
+  jobs:
+    LED_MOVIES_JOB:
+      name: LED_MOVIES_JOB
+      tasks:
+        - task_key: ingest_job
+          pipeline_task:
+            pipeline_id: 4635ec29-c301-461a-bf6d-401c59c7132c
+        - task_key: bronze_job
+          depends_on:
+            - task_key: ingest_job
+          notebook_task:
+            notebook_path: /Workspace/Shared/BRONZE_LED_MOVIES
+            source: WORKSPACE
+        - task_key: silver_job
+          depends_on:
+            - task_key: bronze_job
+          notebook_task:
+            notebook_path: /Workspace/Shared/SILVER_LED_MOVIES
+            source: WORKSPACE
+        - task_key: gold_job
+          depends_on:
+            - task_key: silver_job
+          notebook_task:
+            notebook_path: /Workspace/Shared/GOLD_LED_MOVIES
+            source: WORKSPACE
+      queue:
+        enabled: true
+      performance_target: PERFORMANCE_OPTIMIZED
