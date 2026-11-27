@@ -45,20 +45,20 @@ Dados transformados em tabelas estruturadas para análise
 - Transformação dos gêneros em relacionamentos individuais entre filmes e gêneros.
 
 ## Camadas
-##### Bronze — Dados originais
+#### Bronze — Dados originais
 Responsável pela leitura dos arquivos CSV e armazenamento dos dados em tabelas Delta, preservando as colunas originais. Foram criadas as tabelas:
 - bronze.tb_generos
 - bronze.tb_filmes_popular
 - bronze.tb_filmes_detalhes
 
-##### Silver — Dados limpos e tratados
+#### Silver — Dados limpos e tratados
 Responsável pela limpeza, padronização, conversão dos tipos de dados e organização dos relacionamentos. Tabelas criadas:
 - silver.filme_genero	
 - silver.filmes	
 - silver.filmes_invalidos	
 - silver.generos	
 
-##### Gold — Dados para análise
+#### Gold — Dados para análise
 Responsável pela construção das tabelas analíticas que respondem às quatro perguntas de negócio. Tabelas criadas:
 - gold.gold_generos_filmes
 - gold.gold_filmes_ano
@@ -79,13 +79,13 @@ Foi desenvolvido um dashboard no Databricks utilizando exclusivamente as tabelas
 4. Quais idiomas originais são mais comuns, e qual é a nota média de cada um?
 
 ## Resposta de cada pergunta de negocio
-##### P1 - Quais gêneros têm mais filmes, e qual é a nota média de cada um?
+#### P1 - Quais gêneros têm mais filmes, e qual é a nota média de cada um?
 Os generos mais comuns são *ação* com 189 filmes e média de 7.11; *aventura* com um total de 121 filmes e uma média de 6.88 e *drama* com 175 filmes e uma média de 7.13.
 
-##### P2 - Como a quantidade de filmes varia por ano de lançamento?
+#### P2 - Como a quantidade de filmes varia por ano de lançamento?
 Os anos com maior quantidade de filmes foram *2026*, *2025* e *2024*, com 126, 67 e 28 filmes, respectivamente. Já a menor quantidade registrada foi de apenas 1 filme por ano, sendo esse o cenário mais frequente nos anos de 1900.
 
-##### P3 - Quais são os 10 filmes com maior ROI?
+#### P3 - Quais são os 10 filmes com maior ROI?
 | Filme                               | ROI    |
 | ------------------------------------| ------ |
 | Obsession                           | 119.23 |
@@ -103,7 +103,7 @@ Os anos com maior quantidade de filmes foram *2026*, *2025* e *2024*, com 126, 6
 *O ROI foi calculado utilizando a fórmula:*
 ````ROI = (Receita - Orçamento) / Orçamento````
 
-##### P4 - Quais idiomas originais são mais comuns, e qual é a nota média de cada um?
+#### P4 - Quais idiomas originais são mais comuns, e qual é a nota média de cada um?
 Os idiomais mais comuns são: *inglês* com uma quantidade de filmes igual 361 e média de 7.01, *híndi* com 18 filmes e 5.20 de média e *espanhol* que tem 16 filmes média de 6.62
 
 ## Limitações
