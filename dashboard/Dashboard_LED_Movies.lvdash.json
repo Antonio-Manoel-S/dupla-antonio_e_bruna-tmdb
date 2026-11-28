@@ -1,0 +1,457 @@
+{
+  "datasets": [
+    {
+      "name": "a861eb22",
+      "displayName": "gold_filmes_ano",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.gold.gold_filmes_ano",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "7eb52799",
+      "displayName": "gold_filmes_idioma",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.gold.gold_filmes_idioma",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "d6398594",
+      "displayName": "gold_filmes_roi",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.gold.gold_filmes_roi",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ]
+      }
+    },
+    {
+      "name": "aec72a84",
+      "displayName": "gold_generos_filmes",
+      "config": {
+        "version": "1.1",
+        "source": "workspace.gold.gold_generos_filmes",
+        "dimensions": [
+          {
+            "expr": "source.*"
+          }
+        ]
+      }
+    }
+  ],
+  "pages": [
+    {
+      "name": "c616314a",
+      "displayName": "Dashboard page",
+      "layout": [
+        {
+          "widget": {
+            "name": "generos-com-mais-filmes",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "aec72a84",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "expression": "`name`"
+                    },
+                    {
+                      "name": "sum(media)",
+                      "expression": "SUM(`media`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Nota média de cada filme",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(media)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "filmes-com-maior-roi",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "d6398594",
+                  "fields": [
+                    {
+                      "name": "sum(roi)",
+                      "expression": "SUM(`roi`)"
+                    },
+                    {
+                      "name": "title",
+                      "expression": "`title`"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Filmes com maior ROI",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "sum(roi)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "title",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 10
+                    },
+                    "sort": {
+                      "by": "x-reversed"
+                    }
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 7,
+            "y": 7,
+            "width": 5,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "variacao-quantidade-filmes-por-ano",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "a861eb22",
+                  "fields": [
+                    {
+                      "name": "max(qtde)",
+                      "expression": "MAX(`qtde`)"
+                    },
+                    {
+                      "name": "ano",
+                      "expression": "`ano`"
+                    },
+                    {
+                      "name": "min(qtde)",
+                      "expression": "MIN(`qtde`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Variação da quantidade de filmes por ano",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "histogram",
+              "encodings": {
+                "x": {
+                  "fieldName": "ano",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "y": {
+                  "fieldName": "min(qtde)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "max(qtde)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 7,
+            "width": 7,
+            "height": 7
+          }
+        },
+        {
+          "widget": {
+            "name": "idiomas-mais-comuns",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7eb52799",
+                  "fields": [
+                    {
+                      "name": "original_language",
+                      "expression": "`original_language`"
+                    },
+                    {
+                      "name": "sum(qtde)",
+                      "expression": "SUM(`qtde`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Idiomas mais comuns ",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "original_language",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 5
+                    },
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(qtde)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 14,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "4c7011cf",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "7eb52799",
+                  "fields": [
+                    {
+                      "name": "original_language",
+                      "expression": "`original_language`"
+                    },
+                    {
+                      "name": "avg(media)",
+                      "expression": "AVG(`media`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Média dos idiomas mais comuns",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "original_language",
+                  "scale": {
+                    "type": "categorical",
+                    "categorySize": {
+                      "type": "number-of-categories",
+                      "number": 5
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "avg(media)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 14,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "9da30e5b",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "aec72a84",
+                  "fields": [
+                    {
+                      "name": "name",
+                      "expression": "`name`"
+                    },
+                    {
+                      "name": "sum(qtde)",
+                      "expression": "SUM(`qtde`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "frame": {
+                "showTitle": true,
+                "title": {
+                  "value": "Gêneros com mais filmes",
+                  "fields": []
+                }
+              },
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "name",
+                  "scale": {
+                    "type": "categorical",
+                    "sort": {
+                      "by": "y-reversed"
+                    }
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(qtde)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "label": {
+                  "show": false
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 7
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}

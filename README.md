@@ -29,19 +29,12 @@ Dados transformados em tabelas estruturadas para análise
 
 ## Decisões de limpeza
 - Remoção de registros duplicados utilizando o identificador id.
-
 - Junção dos arquivos de detalhes e populares pelo identificador do filme, trazendo de populares apenas genre_ids.
-
 - Conversão das colunas para os tipos de dados adequados.
-
 - Padronização de textos, removendo espaços nas extremidades.
-
 - Conversão dos códigos de idioma para letras minúsculas.
-
 - Tratamento de valores iguais a zero em orçamento, receita e duração, considerando-os como dados não informados.
- 
 - Separação dos filmes sem título ou data de lançamento na tabela de filmes inválidos.
-
 - Transformação dos gêneros em relacionamentos individuais entre filmes e gêneros.
 
 ## Camadas
@@ -80,10 +73,12 @@ Foi desenvolvido um dashboard no Databricks utilizando exclusivamente as tabelas
 
 ## Resposta de cada pergunta de negocio
 #### P1 - Quais gêneros têm mais filmes, e qual é a nota média de cada um?
-Os generos mais comuns são *ação* com 189 filmes e média de 7.11; *aventura* com um total de 121 filmes e uma média de 6.88 e *drama* com 175 filmes e uma média de 7.13.
+Os generos mais comuns são *ação* com 189 filmes e nota média de 7.12; *drama* com 175 filmes e nota média de 7.11. e *aventura* com um total de 146 filmes e nota média de 7.33. 
+
+Percebe-se portanto que mesmo ação tendo uma maior quantidade de filmes publicados, aventura ainda possui maior nota entre as avaiações. Além disso, filmes o genero *Ocidente* possui apenas 2 publicações, mais uma nota méedia de 8.21, esse resultado demonstra a necessidade de cautela na interpretação da nota média, uma vez que a pequena quantidade de filmes publicados pode tornar a avaliação pouco representativa do gênero.
 
 #### P2 - Como a quantidade de filmes varia por ano de lançamento?
-Os anos com maior quantidade de filmes foram *2026*, *2025* e *2024*, com 126, 67 e 28 filmes, respectivamente. Já a menor quantidade registrada foi de apenas 1 filme por ano, sendo esse o cenário mais frequente nos anos de 1900.
+Os anos com maior quantidade de filmes foram *2026*, *2025* e *2024*, com 126, 67 e 28 filmes, respectivamente. Já a menor quantidade registrada foi de apenas 1 filme por ano, sendo esse o cenário mais frequente nos anos de 1900. Isso demonstra uma concentração de lançamento nos recentes.
 
 #### P3 - Quais são os 10 filmes com maior ROI?
 | Filme                               | ROI    |
@@ -99,12 +94,15 @@ Os anos com maior quantidade de filmes foram *2026*, *2025* e *2024*, com 126, 6
 | Ne Zha                              | 32.76  |
 | The Intouchables                    | 31.81  |
 
+O filme Obsession apresenta o maior ROI, com aproximadamente 119,23, indicando que sua receita superior ao orçamento investido, considerando a fórmula utilizada. Esse resultado demonstra que o filme apresentou o maior retorno proporcional sobre o orçamento entre os títulos analisados.
 
 *O ROI foi calculado utilizando a fórmula:*
 ````ROI = (Receita - Orçamento) / Orçamento````
 
 #### P4 - Quais idiomas originais são mais comuns, e qual é a nota média de cada um?
-Os idiomais mais comuns são: *inglês* com uma quantidade de filmes igual 361 e média de 7.01, *híndi* com 18 filmes e 5.20 de média e *espanhol* que tem 16 filmes média de 6.62
+Os idiomais mais comuns são: *inglês* com uma quantidade de filmes igual 361 e nota média de 7.01, *híndi* com 18 filmes e 5.20 de nota média e *espanhol* que tem 16 filmes com nota média de 6.62.
+
+O inglês apresenta uma predominância significativa na quantidade de filmes registrados. Entretanto, entre os três idiomas analisados, os filmes em inglês apresentam uma avaliação média superior aos filmes em hindi, mas inferior à média dos filmes em espanhol.
 
 ## Limitações
 - Compreensão da estrutura da plataforma, incluindo conceitos como Workspace, Catalog e gerenciamento de permissões
